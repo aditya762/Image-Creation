@@ -240,7 +240,6 @@ st.markdown(
 with st.form("upload_portrait", clear_on_submit=False):
     name_input = st.text_input("Your name", max_chars=MAX_NAME_LENGTH, help="Maximum 50 characters.")
     uploaded = st.file_uploader("Your photo", type=["jpg", "jpeg", "png", "webp"], help="JPG, PNG or WebP; maximum 10 MB.")
-    consent = st.checkbox("I am authorized to share this photo, and I agree that my name and photo will be stored for up to 30 days.")
     submitted = st.form_submit_button("Create my portrait", type="primary", use_container_width=True)
 
 if submitted:
