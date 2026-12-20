@@ -21,7 +21,7 @@ from pymongo.errors import PyMongoError
 # App configuration and limits
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Love Letter Portrait",
+    page_title="Portrait",
     page_icon="💗",
     layout="centered",
     initial_sidebar_state="collapsed",
@@ -232,10 +232,7 @@ def render_admin(collection) -> None:
 
 st.title("💗 Love Letter Portrait")
 st.write("Add your name and a close-up photo. Your photo turns into a portrait written in 52 languages.")
-st.markdown(
-    f'<div class="privacy-note"><strong>Your privacy:</strong> Your name and an optimized copy of your photo are stored in the project database only after you consent. Stored photos are automatically deleted after {RETENTION_DAYS} days. The text you submit to the Translate feature is sent to the external MyMemory translation service; do not enter sensitive information.</div>',
-    unsafe_allow_html=True,
-)
+
 
 with st.form("upload_portrait", clear_on_submit=False):
     name_input = st.text_input("Your name", max_chars=MAX_NAME_LENGTH, help="Maximum 50 characters.")
@@ -289,4 +286,3 @@ if "portrait_photo" in st.session_state:
 
 render_admin(photos)
 
-st.caption("Love Letter Portrait · Photos are retained for up to 30 days. For deletion requests, contact the site administrator.")
