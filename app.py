@@ -230,7 +230,7 @@ def render_admin(collection) -> None:
                     st.error("Could not delete this photograph. Please try again.")
 
 
-st.title("💗 Love Letter Portrait")
+st.title("💗 Letter Portrait")
 st.write("Add your name and a close-up photo. Your photo turns into a portrait written in 52 languages.")
 
 
