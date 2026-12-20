@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love letter portrait · reel edition · @_.aditya._4540</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #050307; color: #f6e6ee; font-family: Poppins, system-ui, sans-serif; overflow: hidden; }
+  #stage { display: block; margin: 0 auto; cursor: none; touch-action: none; }
+  #ui { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(920px, calc(100vw - 16px)); box-sizing: border-box; max-height: 46vh; overflow: auto; background: rgba(14,10,14,.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; font-size: 12px; color: #c9bcc4; z-index: 2; }
+  #ui .bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; }
+  #ui .bar b { font-weight: 600; color: #f1e6ec; }
+  #ui .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 24px; padding: 12px; border-top: 1px solid rgba(255,255,255,.07); }
+  #ui.min .grid { display: none; }
+  .grp h4 { margin: 0 0 10px; font-size: 12px; font-weight: 600; color: #f1e6ec; }
+  .row { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+  .row > label:first-child { flex: 0 0 92px; color: #9d8f98; }
+  .row.sw > label:first-child { flex: 1; }
+  .row output { flex: 0 0 34px; text-align: right; font-variant-numeric: tabular-nums; color: #e9dde4; }
+  .btn { background: transparent; color: #e9dde4; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 7px 12px; font: inherit; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background .15s; }
+  .btn:hover { background: rgba(255,255,255,.07); }
+  .btn.pri { background: #ff4f9a; border-color: #ff4f9a; color: #1a0610; font-weight: 600; }
+  .btn.pri:hover { background: #ff6aac; }
+  #ui input[type=text] { flex: 1; min-width: 0; background: rgba(255,255,255,.05); color: #f1e6ec; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 7px 10px; font: inherit; }
+  #ui input[type=range] { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none; height: 3px; border-radius: 2px; background: rgba(255,255,255,.2); outline: none; }
+  #ui input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #f1e6ec; border: 0; }
+  #ui input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: #f1e6ec; border: 0; }
+  #ui input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 30px; height: 17px; border-radius: 9px; background: rgba(255,255,255,.2); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  #ui input[type=checkbox]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #f1e6ec; transition: transform .15s; }
+  #ui input[type=checkbox]:checked { background: #ff4f9a; }
+  #ui input[type=checkbox]:checked::after { transform: translateX(13px); }
+  #ui :focus-visible { outline: 2px solid #ff8fc4; outline-offset: 2px; }
+  #prog { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); background: rgba(14,10,14,.88); border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: 7px 16px; font-size: 12px; color: #f1e6ec; display: none; }
+  body.rec #ui { display: none; } body.rec #prog { display: block; } body.rec #stage { cursor: none; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="prog"></div>
+<div id="ui">
+  <div class="bar"><b>Controls</b><button class="btn" id="fold">Hide</button></div>
+  <div class="grid">
+    <section class="grp"><h4>Photo</h4>
+      <div class="row"><label class="btn" for="file">Choose photo</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden></div>
+      <div class="row sw"><label for="rm">Remove background</label><input id="rm" type="checkbox" checked></div>
+      <div class="row"><label for="tol">Tolerance</label><input id="tol" type="range" min="10" max="90" value="40"><output></output></div>
+    </section>
+    <section class="grp"><h4>Text</h4>
+      <div class="row"><input id="txt" type="text" value="I love you" placeholder="Your text, in English" title="Written in 52 languages" maxlength="500" aria-label="Text to translate"><button class="btn" id="tr">Translate</button></div>
+      <div class="row"><label for="size">Text size</label><input id="size" type="range" min="4" max="12" value="5"><output></output></div>
+    </section>
+    <section class="grp"><h4>View</h4>
+      <div class="row"><label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="6" step="0.1" value="1"><output></output></div>
+      <div class="row"><label for="det">Photo detail</label><input id="det" type="range" min="0" max="100" value="40"><output></output></div>
+      <div class="row sw"><label for="mb">Motion blur</label><input id="mb" type="checkbox" checked></div>
+    </section>
+    <section class="grp"><h4>Export</h4>
+      <div class="row"><button class="btn" id="png">Save PNG</button><button class="btn pri" id="render">Record video</button></div>
+    </section>
+  </div>
+</div>
+<script>
+window.PRELOAD = null;
+// Love letter portrait, reel edition. by @_.aditya._4540
+let LANGS = `English|I love you;Hindi|मैं तुमसे प्यार करती हूँ;Bengali|আমি তোমাকে ভালোবাসি;French|Je t'aime;Spanish|Te amo;Italian|Ti amo;German|Ich liebe dich;Korean|사랑해;Japanese|愛してる;Turkish|Seni seviyorum;Portuguese|Eu te amo;Russian|Я тебя люблю;Chinese|我爱你;Arabic|أحبك;Urdu|مجھے تم سے محبت ہے;Tamil|நான் உன்னை காதலிக்கிறேன்;Telugu|నేను నిన్ను ప్రేమిస్తున్నాను;Marathi|मी तुझ्यावर प्रेम करतो;Gujarati|હું તને પ્રેમ કરું છું;Punjabi|ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ;Malayalam|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു;Kannada|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ;Nepali|म तिमीलाई माया गर्छु;Dutch|Ik hou van je;Swedish|Jag älskar dig;Norwegian|Jeg elsker deg;Danish|Jeg elsker dig;Finnish|Minä rakastan sinua;Polish|Kocham cię;Czech|Miluji tě;Greek|Σ'αγαπώ;Hebrew|אני אוהב אותך;Thai|ฉันรักเธอ;Vietnamese|Anh yêu em;Indonesian|Aku cinta kamu;Malay|Saya cintakan awak;Filipino|Mahal kita;Swahili|Nakupenda;Hungarian|Szeretlek;Romanian|Te iubesc;Ukrainian|Я тебе кохаю;Bulgarian|Обичам те;Serbian|Волим те;Croatian|Volim te;Slovak|Ľúbim ťa;Slovenian|Ljubim te;Latvian|Es tevi mīlu;Lithuanian|Aš tave myliu;Estonian|Ma armastan sind;Icelandic|Ég elska þig;Irish|Tá grá agam duit;Welsh|Dw i'n dy garu di`.split(';').map(s => s.split('|'));
+const DEFAULT = LANGS, CODES = 'en hi bn fr es it de ko ja tr pt ru zh-CN ar ur ta te mr gu pa ml kn ne nl sv no da fi pl cs el he th vi id ms tl sw hu ro uk bg sr hr sk sl lv lt et is ga cy'.split(' ');
+
+const SW = 1080, SH = 1920, D = 20, HOVER = 70;     // reel size, loop length (s), colour brush radius
+const $ = id => document.getElementById(id);
+const cv = $('stage'), ctx = cv.getContext('2d');
+cv.width = SW; cv.height = SH;
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const clamp = x => Math.min(1, Math.max(0, x)), sstep = x => x * x * (3 - 2 * x);
+
+let img = null, words = [], Wp = 0, Hp = 0, ox = 0, oy = 0, S = 9, bb = { x: 0, y: 0, w: 1, h: 1 };
+let gray = null, color = null, rec = false, t0 = performance.now(), prevT = 0, prevC = null, prevCur = null, lastNow = 0;
+const mouse = { x: 0, y: 0, on: false }, touched = new Set();
+
+// ---------- background removal: flood fill from the edges, matching the backdrop colour ----------
+function cutout(p) {
+  const n = Wp * Hp, sm = [[], [], []];
+  const add = i => { for (let c = 0; c < 3; c++) sm[c].push(p[i * 4 + c]); };
+  for (let x = 0; x < Wp; x++) add(x);
+  for (let y = 0; y < Hp; y++) { add(y * Wp); add(y * Wp + Wp - 1); }
+  const bg = sm.map(a => a.sort((a, b) => a - b)[a.length >> 1]);
+  const t2 = $('tol').value ** 2;
+  const ok = i => { const a = p[i * 4] - bg[0], b = p[i * 4 + 1] - bg[1], c = p[i * 4 + 2] - bg[2]; return a * a + b * b + c * c <= t2; };
+  const seen = new Uint8Array(n), st = new Int32Array(n); let sp = 0;
+  const push = i => { if (!seen[i] && ok(i)) { seen[i] = 1; st[sp++] = i; } };
+  for (let x = 0; x < Wp; x++) { push(x); push(n - Wp + x); }
+  for (let y = 0; y < Hp; y++) { push(y * Wp); push(y * Wp + Wp - 1); }
+  while (sp) {
+    const i = st[--sp], x = i % Wp;
+    if (x > 0) push(i - 1); if (x < Wp - 1) push(i + 1); if (i >= Wp) push(i - Wp); if (i < n - Wp) push(i + Wp);
+  }
+  const m = mk(Wp, Hp), mx = m.getContext('2d'), id = mx.createImageData(Wp, Hp);
+  for (let i = 0; i < n; i++) id.data[i * 4 + 3] = seen[i] ? 0 : 255;
+  mx.putImageData(id, 0, 0);
+  const soft = mk(Wp, Hp), sc = soft.getContext('2d'); sc.filter = 'blur(2px)'; sc.drawImage(m, 0, 0);   // soft edge
+  const a = sc.getImageData(0, 0, Wp, Hp).data, out = new Uint8Array(n);
+  for (let i = 0; i < n; i++) out[i] = a[i * 4 + 3];
+  return out;
+}
+
+// ---------- build: mask, sharp photo layers, word grid ----------
+function build() {
+  if (!img) return;
+  const s = Math.min(1000 / img.width, 1280 / img.height);
+  Wp = Math.round(img.width * s); Hp = Math.round(img.height * s);
+  ox = Math.round((SW - Wp) / 2); oy = Math.round(300 + (1320 - Hp) / 2);
+  const base = mk(Wp, Hp), bx = base.getContext('2d', { willReadFrequently: true });
+  bx.drawImage(img, 0, 0, Wp, Hp);
+  const p = bx.getImageData(0, 0, Wp, Hp).data, n = Wp * Hp;
+  const A = $('rm').checked ? cutout(p) : new Uint8Array(n).fill(255);
+
+  gray = mk(Wp, Hp); color = mk(Wp, Hp);
+  const gx = gray.getContext('2d'), cx = color.getContext('2d'), gi = gx.createImageData(Wp, Hp), ci = cx.createImageData(Wp, Hp);
+  const rows = new Uint32Array(Hp), cols = new Uint32Array(Wp);
+  for (let i = 0; i < n; i++) {
+    const r = p[i * 4], g = p[i * 4 + 1], b = p[i * 4 + 2], l = .299 * r + .587 * g + .114 * b, v = Math.max(0, Math.min(255, (l - 128) * 1.25 + 128));
+    gi.data[i * 4] = gi.data[i * 4 + 1] = gi.data[i * 4 + 2] = v; gi.data[i * 4 + 3] = A[i];
+    ci.data[i * 4] = r; ci.data[i * 4 + 1] = g; ci.data[i * 4 + 2] = b; ci.data[i * 4 + 3] = A[i];
+    if (A[i] > 128) { rows[(i / Wp) | 0]++; cols[i % Wp]++; }
+  }
+  gx.putImageData(gi, 0, 0); cx.putImageData(ci, 0, 0);
+  const first = (a) => a.findIndex(v => v > 4), last = (a) => a.length - 1 - [...a].reverse().findIndex(v => v > 4);
+  let x0 = first(cols), x1 = last(cols), y0 = first(rows), y1 = last(rows);
+  if (x0 < 0) { x0 = 0; x1 = Wp - 1; y0 = 0; y1 = Hp - 1; }
+  bb = { x: ox + x0, y: oy + y0, w: x1 - x0, h: y1 - y0 };
+
+  S = +$('size').value; const LH = S * 1.15, gap = Math.max(1.5, S * .35);
+  ctx.font = `600 ${S}px serif`;
+  const cache = {}; words = []; let bag = [];
+  for (let y = LH / 2; y < Hp; y += LH) {
+    let x = -Math.random() * 30;
+    while (x < Wp) {
+      if (!bag.length) { bag = LANGS.map((_, k) => k); for (let k = bag.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [bag[k], bag[j]] = [bag[j], bag[k]]; } }
+      const li = bag.pop(), tx = LANGS[li][1];
+      const w = cache[tx] ?? (cache[tx] = ctx.measureText(tx).width);
+      const cxp = Math.min(Wp - 1, Math.max(0, Math.round(x + w / 2))), i = Math.round(y) * Wp + cxp;
+      if (A[i] > 90) {
+        const r = p[i * 4], g = p[i * 4 + 1], b = p[i * 4 + 2];
+        words.push({ li, tx, x: x + ox, y: y + oy, w, r, g, b, lum: (.299 * r + .587 * g + .114 * b) / 255, seed: Math.random() * 10 });
+      }
+      x += w + gap;
+    }
+  }
+  t0 = performance.now(); touched.clear(); prevC = null;
+}
+
+// ---------- manual camera: zoom stays anchored on the point you touch (or your cursor); drag or two fingers to pan ----------
+const camS = { s: 1, tz: 1, a: { sx: 0, sy: 0, wx: 0, wy: 0 }, init: false };
+const camT = () => ({ tx: camS.a.sx - camS.s * camS.a.wx, ty: camS.a.sy - camS.s * camS.a.wy });
+function stepCam(dt) {
+  const k = camS, a = k.a;
+  if (!k.init) { a.sx = a.wx = SW / 2; a.sy = a.wy = SH / 2; k.init = true; }
+  k.s += (k.tz - k.s) * (1 - Math.exp(-dt * 12));
+  if (Math.abs(k.tz - k.s) < .001) k.s = k.tz;
+  const cl = (v, lo, hi) => lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v));
+  let { tx, ty } = camT();
+  tx = cl(tx, SW - (ox + Wp) * k.s - 150, -ox * k.s + 150); ty = cl(ty, SH - (oy + Hp) * k.s - 150, -oy * k.s + 150);
+  a.sx = tx + k.s * a.wx; a.sy = ty + k.s * a.wy;
+  return { s: k.s, fx: -tx / k.s, fy: -ty / k.s, px: 0, py: 0 };
+}
+function zoomAt(z, sx, sy, snap) {
+  const k = camS, { tx, ty } = camT();
+  k.a = { sx, sy, wx: (sx - tx) / k.s, wy: (sy - ty) / k.s };
+  k.tz = Math.min(6, Math.max(1, z)); if (snap) k.s = k.tz;
+  $('zoom').value = k.tz; syncOut($('zoom'));
+}
+
+
+// ---------- frame ----------
+function frame(now) {
+  requestAnimationFrame(frame);
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  if (!img) {
+    ctx.fillStyle = '#050307'; ctx.fillRect(0, 0, SW, SH);
+    ctx.fillStyle = '#ffb3d6'; ctx.font = '500 34px Poppins, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Choose a photo to begin', SW / 2, SH / 2); ctx.textAlign = 'left'; return;
+  }
+  const el = (now - t0) / 1000, t = rec ? Math.min(el, D - .001) : el % D;
+  if (rec) $('prog').textContent = `Recording ${Math.round(el / D * 100)}% · Esc to stop · keep this tab open`;
+  const looped = t < prevT; prevT = t;
+  const dt = Math.min(.1, Math.max(.001, (now - lastNow) / 1000)); lastNow = now; const c = stepCam(dt);
+
+  // cursor: your mouse if you are using it, otherwise the guided tour
+  const cur = mouse.on ? [(mouse.x - c.px) / c.s + c.fx, (mouse.y - c.py) / c.s + c.fy] : null;
+  const hv = HOVER / Math.sqrt(c.s);
+
+  // motion blur: keep part of the previous frame, more when the camera or cursor moves fast
+  let keep = 0;
+  if (prevC && !looped && $('mb').checked) {
+    const v = (Math.abs(Math.log(c.s / prevC.s)) + Math.hypot(c.fx - prevC.fx, c.fy - prevC.fy) / 900 + (cur && prevCur ? Math.hypot(cur[0] - prevCur[0], cur[1] - prevCur[1]) / 2500 : 0)) / dt;
+    keep = Math.min(.6, v * 1.3);
+  }
+  prevC = c; prevCur = cur;
+  ctx.globalAlpha = 1 - keep; ctx.fillStyle = '#050307'; ctx.fillRect(0, 0, SW, SH); ctx.globalAlpha = 1;
+
+
+  const pa = sstep(clamp(el / .8)), dv = $('det').value / 100;
+  ctx.save(); ctx.translate(c.px, c.py); ctx.scale(c.s, c.s); ctx.translate(-c.fx, -c.fy);
+  if (dv > 0) {                                    // sharp photo detail under the words
+    ctx.globalAlpha = pa * dv * .8; ctx.drawImage(gray, ox, oy);
+    if (cur) for (let k = 5; k > 0; k--) {         // colour brush
+      ctx.save(); ctx.beginPath(); ctx.arc(cur[0], cur[1], hv * k / 4, 0, 7); ctx.clip();
+      ctx.globalAlpha = pa * dv * .3; ctx.drawImage(color, ox, oy); ctx.restore();
+    }
+  }
+  ctx.globalAlpha = pa; ctx.font = `600 ${S}px serif`; ctx.textBaseline = 'middle';
+  const cu = cur || [-9999, -9999], R2 = hv * hv, shineC = ((t / 6) % 1) * (Wp + .7 * Hp + 400) - 200;
+  let best = null, bn = 0;
+  for (const w of words) {
+    const dx = w.x + w.w / 2 - cu[0], dy = w.y - cu[1], near = Math.exp(-(dx * dx + dy * dy) / R2);
+    if (near > .5) { touched.add(w.li); if (near > bn) { bn = near; best = w; } }
+    const u = (w.x - ox) + .7 * (w.y - oy), sh = 120 * Math.exp(-((u - shineC) ** 2) / 9800);
+    const g = 18 + 237 * Math.pow(w.lum, 1.2);
+    const r = Math.min(255, Math.round(g + (w.r - g) * near + sh)), gg = Math.min(255, Math.round(g + (w.g - g) * near + sh)), b = Math.min(255, Math.round(g + (w.b - g) * near + sh));
+    ctx.fillStyle = `rgb(${r},${gg},${b})`;
+    if (near > .25) { ctx.shadowColor = `rgb(${w.r},${w.g},${w.b})`; ctx.shadowBlur = 16 * near; }
+    ctx.fillText(w.tx, w.x, w.y - near * 6 * Math.sin(now / 400 + w.seed));
+    if (near > .25) ctx.shadowBlur = 0;
+  }
+  ctx.restore(); ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
+
+  // cursor ring + language label (screen space)
+  const toS = (x, y) => [c.px + (x - c.fx) * c.s, c.py + (y - c.fy) * c.s];
+  if (cur && pa > .5) {
+    const [sx, sy] = toS(cur[0], cur[1]);
+    ctx.strokeStyle = 'rgba(255,214,234,.9)'; ctx.lineWidth = 3; ctx.shadowColor = '#ff4f9a'; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.arc(sx, sy, 20, 0, 7); ctx.stroke(); ctx.shadowBlur = 0;
+  }
+  if (best && pa > .5) {
+    const [sx, sy] = toS(best.x + best.w / 2, best.y), nm = LANGS[best.li][0];
+    ctx.font = '600 28px Poppins, sans-serif'; const tw = ctx.measureText(nm).width + 34;
+    const lx = Math.min(SW - tw / 2 - 20, Math.max(tw / 2 + 20, sx)), ly = Math.max(60, sy - 60 * Math.min(c.s, 1.6) - 24);
+    ctx.fillStyle = 'rgba(24,8,18,.85)'; ctx.strokeStyle = '#ff8fc4'; ctx.lineWidth = 2;
+    ctx.beginPath(); (ctx.roundRect || ctx.rect).call(ctx, lx - tw / 2, ly - 24, tw, 48, 24); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffe3f0'; ctx.textAlign = 'center'; ctx.fillText(nm, lx, ly + 10); ctx.textAlign = 'left';
+  }
+
+  // reel typography: title on top, counter at the bottom
+  const ha = pa; ctx.globalAlpha = ha; ctx.textAlign = 'center';
+  ctx.fillStyle = '#d9a9c2'; ctx.font = '500 30px Poppins, sans-serif'; ctx.fillText(words.length.toLocaleString() + ' words, written in ' + LANGS.length + ' languages', SW / 2, 1700);
+  const nT = touched.size, N = LANGS.length;
+  ctx.fillStyle = '#fff'; ctx.font = '600 84px Poppins, sans-serif'; ctx.fillText(nT, SW / 2 - 80, 1780);
+  ctx.fillStyle = '#d9a9c2'; ctx.font = '500 36px Poppins, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('/ ' + N + ' languages', SW / 2 - 50, 1778);
+  ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(240, 1815, 600, 6);
+  ctx.fillStyle = '#ff4f9a'; ctx.fillRect(240, 1815, 600 * nT / N, 6);
+  ctx.fillStyle = 'rgba(246,230,238,.5)'; ctx.font = '500 24px Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('@_.aditya._4540', SW / 2, 1878);
+  ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+}
+
+// ---------- controls ----------
+function fit() { let h = innerHeight, w = h * 9 / 16; if (w > innerWidth) { w = innerWidth; h = w * 16 / 9; } cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
+addEventListener('resize', fit); fit();
+let deb; const rebuild = () => { clearTimeout(deb); deb = setTimeout(build, 200); };
+['tol', 'size', 'rm'].forEach(id => $(id).addEventListener('input', rebuild));
+$('file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 10 * 1024 * 1024) {
+    alert('Choose a JPG, PNG or WebP image smaller than 10 MB.'); e.target.value = ''; return;
+  }
+  const objectUrl = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    URL.revokeObjectURL(objectUrl);
+    if (im.naturalWidth * im.naturalHeight > 24000000) { alert('This image is too large. Please choose an image with fewer pixels.'); return; }
+    img = im; camS.init = false; camS.tz = camS.s = 1; $('zoom').value = 1; syncOut($('zoom')); build();
+  };
+  im.onerror = () => { URL.revokeObjectURL(objectUrl); alert('The selected file could not be decoded as an image.'); };
+  im.src = objectUrl;
+};
+const pts = new Map(); let pd = 0, pm = null, lastPt = { x: SW / 2, y: SH / 2 };
+const toStage = (cx, cy) => { const r = cv.getBoundingClientRect(); return { x: (cx - r.left) * SW / r.width, y: (cy - r.top) * SH / r.height }; };
+const mv = e => {
+  const p = toStage(e.clientX, e.clientY);
+  if (e.type === 'pointermove' && e.pointerType === 'mouse' && (e.buttons & 1)) { camS.a.sx += p.x - mouse.x; camS.a.sy += p.y - mouse.y; }   // drag to pan
+  mouse.x = p.x; mouse.y = p.y; mouse.on = true; lastPt = p; pts.set(e.pointerId, p);
+  if (pts.size === 2) {                                                                                                                    // pinch: zoom and pan between two fingers
+    mouse.on = false;
+    const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    if (pd && pm) { zoomAt(camS.tz * d / pd, pm.x, pm.y, true); camS.a.sx += m.x - pm.x; camS.a.sy += m.y - pm.y; }
+    pd = d; pm = m;
+  }
+};
+const up = e => { pts.delete(e.pointerId); pd = 0; pm = null; if (e.pointerType === 'touch') mouse.on = false; };
+cv.addEventListener('pointermove', mv); cv.addEventListener('pointerdown', mv);
+cv.addEventListener('pointerleave', () => { mouse.on = false; });
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); const p = toStage(e.clientX, e.clientY); zoomAt(camS.tz * Math.exp(-e.deltaY * .0015), p.x, p.y); }, { passive: false });
+$('zoom').addEventListener('input', e => zoomAt(+e.target.value, lastPt.x, lastPt.y, true));
+$('png').onclick = () => { const a = document.createElement('a'); a.download = 'love-letter-reel.png'; a.href = cv.toDataURL(); a.click(); };
+function syncOut(r) { const o = r.parentNode.querySelector('output'); if (o) o.textContent = r.id === 'zoom' ? (+r.value).toFixed(1) + '×' : r.value; }
+document.querySelectorAll('#ui input[type=range]').forEach(r => { r.addEventListener('input', () => syncOut(r)); syncOut(r); });
+$('fold').onclick = () => { const m = $('ui').classList.toggle('min'); $('fold').textContent = m ? 'Show' : 'Hide'; };
+let busy = false;
+async function translateAll() {
+  const text = $('txt').value.trim(), btn = $('tr');
+  if (!text || busy) return;
+  if (text.length > 500) { alert('Please keep the text under 500 characters.'); return; }
+  if (text.toLowerCase() === 'i love you') { LANGS = DEFAULT; build(); return; }
+  busy = true; btn.disabled = true;
+  const originalLabel = btn.textContent, out = new Array(DEFAULT.length);
+  let done = 0, fails = 0;
+  const one = async i => {
+    let translated = text;
+    if (CODES[i] !== 'en') {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 9000);
+      try {
+        const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=en|' + encodeURIComponent(CODES[i]);
+        const response = await fetch(url, { signal: controller.signal, headers: { 'Accept': 'application/json' } });
+        if (!response.ok) throw new Error('Translation service unavailable');
+        const json = await response.json();
+        const value = json.responseData && json.responseData.translatedText;
+        if (json.responseStatus == 200 && typeof value === 'string' && value && !/MYMEMORY|QUERY LENGTH/i.test(value)) {
+          // Parse as inert HTML and read text only; never assign untrusted API output to innerHTML.
+          const parsed = new DOMParser().parseFromString(value, 'text/html');
+          translated = parsed.body.textContent || text;
+        } else { fails++; }
+      } catch (error) { fails++; }
+      finally { clearTimeout(timeout); }
+    }
+    out[i] = [DEFAULT[i][0], translated];
+    done++; btn.textContent = `Translating ${done}/${out.length}`;
+  };
+  const queue = [...out.keys()];
+  await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await one(queue.shift()); }));
+  busy = false; btn.disabled = false; btn.textContent = originalLabel;
+  if (fails > 40) { alert('The translation service is unavailable or has reached its limit. Your original portrait was not changed.'); return; }
+  LANGS = out; build();
+  if (fails) { btn.textContent = fails + ' kept in English'; setTimeout(() => { if (!busy) btn.textContent = originalLabel; }, 4000); }
+}
+$('tr').onclick = translateAll;
+$('txt').addEventListener('keydown', e => { if (e.key === 'Enter') translateAll(); });
+let stopRec = null, countdownTimer = null;
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (stopRec) stopRec(); else if (countdownTimer) { clearTimeout(countdownTimer); countdownTimer = null; document.body.classList.remove('rec'); $('prog').style.display = 'none'; } } });
+$('render').onclick = () => {
+  if (!img || rec || countdownTimer) return;
+  if (!window.MediaRecorder) { alert('This browser cannot record video. Try a recent version of Chrome or Edge.'); return; }
+  document.body.classList.add('rec'); $('prog').style.display = 'block';
+  let n = 3;
+  const tick = () => {
+    if (n > 0) { $('prog').textContent = `Recording starts in ${n}… move the cursor and zoom as desired`; n--; countdownTimer = setTimeout(tick, 1000); }
+    else { countdownTimer = null; startRec(); }
+  };
+  tick();
+};
+function startRec() {
+  try {
+    const mt = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'].find(x => MediaRecorder.isTypeSupported(x)) || '';
+    const options = { videoBitsPerSecond: 8e6 }; if (mt) options.mimeType = mt;
+    const mr = new MediaRecorder(cv.captureStream(30), options), ch = [];
+    mr.ondataavailable = e => { if (e.data && e.data.size) ch.push(e.data); };
+    mr.onerror = () => { rec = false; stopRec = null; document.body.classList.remove('rec'); alert('Video recording failed in this browser.'); };
+    mr.onstop = () => {
+      const mime = mr.mimeType || mt || 'video/webm', blob = new Blob(ch, { type: mime });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'love-letter-reel-1080x1920.' + (mime.includes('mp4') ? 'mp4' : 'webm'); a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      rec = false; stopRec = null; document.body.classList.remove('rec'); $('prog').style.display = 'none'; t0 = performance.now();
+    };
+    stopRec = () => { if (mr.state !== 'inactive') mr.stop(); };
+    rec = true; touched.clear(); prevC = null; t0 = performance.now(); mr.start();
+    setTimeout(() => { if (stopRec) stopRec(); }, D * 1000 + 150);
+  } catch (error) {
+    rec = false; stopRec = null; document.body.classList.remove('rec'); $('prog').style.display = 'none';
+    alert('Could not start video recording. Try a recent Chrome or Edge browser.');
+  }
+}
+if (window.PRELOAD) {
+  document.querySelector('label[for=file]').parentNode.style.display = 'none';
+  const im = new Image();
+  im.onload = () => { img = im; camS.init = false; camS.tz = camS.s = 1; $('zoom').value = 1; syncOut($('zoom')); build(); };
+  im.onerror = () => { alert('The saved preview could not be loaded. Please create your portrait again.'); };
+  im.src = window.PRELOAD;
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
