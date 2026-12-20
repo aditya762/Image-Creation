@@ -247,8 +247,6 @@ if submitted:
         st.error("Please choose a photo.")
     elif uploaded.size > MAX_UPLOAD_BYTES:
         st.error("The photo must be smaller than 10 MB.")
-    elif not consent:
-        st.error("Please provide consent before continuing.")
     else:
         session_hash = get_session_hash()
         try:
